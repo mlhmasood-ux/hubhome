@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inclusive Smart Home</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#2b5876,#4e4376);
+color:white;
+overflow-x:hidden;
+}
+
+header{
+padding:20px;
+text-align:center;
+font-size:26px;
+font-weight:bold;
+background:rgba(0,0,0,0.4);
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:20px;
+}
+
+nav button{
+padding:10px 25px;
+border:none;
+border-radius:30px;
+background:white;
+color:#2b5876;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+nav button:hover{
+background:#ffd54f;
+}
+
+.page{
+display:none;
+padding:40px;
+text-align:center;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:20px;
+max-width:750px;
+margin:auto;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+h2{
+margin-bottom:20px;
+}
+
+.big-button{
+padding:20px 50px;
+font-size:22px;
+border:none;
+border-radius:50px;
+margin:15px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.light-btn{background:#ffeb3b;color:black;}
+.tv-btn{background:#4caf50;}
+.grocery-btn{background:#ff7043;}
+
+.status{
+font-size:22px;
+margin-top:20px;
+color:#ffd54f;
+}
+
+footer{
+text-align:center;
+padding:15px;
+margin-top:40px;
+background:rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Inclusive Smart Home – Sparsh Interface
+</header>
+
+<nav>
+<button onclick="showPage('analysis')">Interaction Gap</button>
+<button onclick="showPage('persona')">Persona</button>
+<button onclick="showPage('design')">Smart Controls</button>
+<button onclick="showPage('empathy')">Empathy Map</button>
+</nav>
+
+<!-- PAGE 1 -->
+<div id="analysis" class="page active">
+<div class="card">
+<h2>Intergenerational Gap Analysis</h2>
+<ul style="text-align:left;">
+<li>English-only voice assistants</li>
+<li>Too many small buttons on remotes</li>
+<li>Fear of damaging device</li>
+<li>No tactile feedback</li>
+<li>Dependence on younger family members</li>
+</ul>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="persona" class="page">
+<div class="card">
+<h2>Persona – Lakshmi Amma</h2>
+<p>Age: 72 | Location: Chennai</p>
+<p>Goal: Use home devices independently</p>
+<p>Frustration: "I don’t understand English commands."</p>
+<p>Needs: Simple buttons, local language voice, gestures</p>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="design" class="page">
+<div class="card">
+<h2>Smart Home Control Panel</h2>
+
+<button class="big-button light-btn" onclick="toggleLight()">Toggle Light</button>
+<button class="big-button tv-btn" onclick="toggleTV()">Toggle TV</button>
+<button class="big-button grocery-btn" onclick="orderGrocery()">Reorder Grocery</button>
+
+<div class="status" id="statusText">
+System Ready
+</div>
+
+<br><br>
+<button class="big-button" onclick="simulateGesture()">Simulate Hand Wave (Gesture)</button>
+<button class="big-button" onclick="simulateVoice()">Simulate Multi-language Voice</button>
+
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="empathy" class="page">
+<div class="card">
+<h2>Empathy Map</h2>
+<ul style="text-align:left;">
+<li>Thinks: I don’t want to disturb my grandson.</li>
+<li>Feels: Isolated in smart house.</li>
+<li>Says: Old switch was easier.</li>
+<li>Does: Avoid using smart devices.</li>
+</ul>
+</div>
+</div>
+
+<footer>
+Designed for Intergenerational Inclusion | Hybrid Interaction Model
+</footer>
+
+<script>
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+let light=false;
+let tv=false;
+
+function toggleLight(){
+light=!light;
+updateStatus(light?"Lights Turned ON":"Lights Turned OFF");
+}
+
+function toggleTV(){
+tv=!tv;
+updateStatus(tv?"TV Turned ON":"TV Turned OFF");
+}
+
+function orderGrocery(){
+updateStatus("Grocery Reordered Successfully");
+}
+
+function simulateGesture(){
+light=true;
+updateStatus("Gesture Detected: Lights ON");
+}
+
+function simulateVoice(){
+updateStatus("Voice Recognized: 'Vilakku On' / 'Batti Jalao'");
+let speech=new SpeechSynthesisUtterance("Lights turned on");
+speech.lang="en-IN";
+window.speechSynthesis.speak(speech);
+}
+
+function updateStatus(msg){
+document.getElementById("statusText").innerText=msg;
+}
+
+</script>
+
+</body>
+</html>
